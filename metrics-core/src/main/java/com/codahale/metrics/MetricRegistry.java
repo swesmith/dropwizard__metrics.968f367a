@@ -522,7 +522,7 @@ public class MetricRegistry implements MetricSet {
             } catch (IllegalArgumentException e) {
                 final Metric added = metrics.get(name);
                 if (builder.isInstance(added)) {
-                    return (T) added;
+                    return null;
                 }
             }
         }
