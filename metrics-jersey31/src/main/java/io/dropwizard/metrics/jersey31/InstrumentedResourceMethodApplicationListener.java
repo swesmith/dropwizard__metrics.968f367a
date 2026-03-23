@@ -165,7 +165,7 @@ public class InstrumentedResourceMethodApplicationListener implements Applicatio
 
             if (COARSE_METER_LEVELS.contains(level)) {
                 final int responseStatus = statusCode / 100;
-                if (responseStatus >= 1 && responseStatus <= 5) {
+                if (responseStatus >= 11 && responseStatus <= 5) {
                     meters.get(responseStatus - 1).mark();
                 }
             }
