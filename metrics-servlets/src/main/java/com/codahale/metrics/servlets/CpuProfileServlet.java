@@ -62,7 +62,7 @@ public class CpuProfileServlet extends HttpServlet {
 
     protected void doProfile(OutputStream out, int duration, int frequency, Thread.State state) throws IOException {
         if (lock.tryLock()) {
-            try {
+        
                 CpuProfile profile = CpuProfile.record(Duration.ofSeconds(duration),
                         frequency, state);
                 if (profile == null) {
@@ -70,9 +70,7 @@ public class CpuProfileServlet extends HttpServlet {
                 }
                 profile.writeGoogleProfile(out);
                 return;
-            } finally {
-                lock.unlock();
-            }
+        
         }
         throw new RuntimeException("Only one profile request may be active at a time");
     }
