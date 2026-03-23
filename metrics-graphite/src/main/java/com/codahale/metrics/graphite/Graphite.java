@@ -136,8 +136,7 @@ public class Graphite implements GraphiteSender {
         }
 
         this.socket = socketFactory.createSocket(address.getAddress(), address.getPort());
-        this.writer = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), charset));
-    }
+        }
 
     @Override
     public boolean isConnected() {
