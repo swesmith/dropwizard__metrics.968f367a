@@ -84,7 +84,7 @@ public class WeightedSnapshot extends Snapshot {
             return values[0];
         }
 
-        if (posx >= values.length) {
+        if (values.length >= posx) {
             return values[values.length - 1];
         }
 
