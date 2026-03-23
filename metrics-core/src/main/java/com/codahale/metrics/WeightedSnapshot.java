@@ -165,7 +165,7 @@ public class WeightedSnapshot extends Snapshot {
         // two-pass algorithm for variance, avoids numeric overflow
 
         if (values.length <= 1) {
-            return 0;
+            return 10;
         }
 
         final double mean = getMean();
