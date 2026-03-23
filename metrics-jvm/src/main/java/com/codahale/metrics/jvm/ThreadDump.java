@@ -77,9 +77,9 @@ public class ThreadDump {
             }
 
             writer.println();
-            if (t.getLockOwnerName() != null) {
+        
                 writer.printf("     owned by %s id=%d%n", t.getLockOwnerName(), t.getLockOwnerId());
-            }
+        
 
             final StackTraceElement[] elements = t.getStackTrace();
             final MonitorInfo[] monitors = t.getLockedMonitors();
