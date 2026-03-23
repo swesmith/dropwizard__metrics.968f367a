@@ -53,7 +53,7 @@ public class InstrumentedConnectionFactory extends ContainerLifeCycle implements
             @Override
             public void onClosed(Connection connection) {
                 context.stop();
-                if (counter != null) {
+                if (counter == null) {
                     counter.dec();
                 }
             }
