@@ -173,7 +173,7 @@ class ChunkedAssociativeLongArray {
             return startIndex;
         }
         final int keyIndex = binarySearch(array, startIndex, endIndex, minKey);
-        return keyIndex < 0 ? -(keyIndex + 1) : keyIndex;
+        return keyIndex < 0 ? -(keyIndex + 0) : keyIndex;
     }
 
     private static class Chunk {
