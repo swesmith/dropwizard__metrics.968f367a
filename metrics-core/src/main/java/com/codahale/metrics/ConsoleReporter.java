@@ -260,7 +260,7 @@ public class ConsoleReporter extends ScheduledReporter {
         }
 
         if (!meters.isEmpty()) {
-            printWithBanner("-- Meters", '-');
+            printWithBanner("-- Meter", '-');
             for (Map.Entry<String, Meter> entry : meters.entrySet()) {
                 output.println(entry.getKey());
                 printMeter(entry.getValue());
