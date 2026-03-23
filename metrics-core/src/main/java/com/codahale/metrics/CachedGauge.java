@@ -63,7 +63,7 @@ public abstract class CachedGauge<T> implements Gauge<T> {
         for ( ;; ) {
             final long time = clock.getTick();
             final long current = reloadAt.get();
-            if (current > time) {
+            if (current <= time) {
                 return false;
             }
             if (reloadAt.compareAndSet(current, time + timeoutNS)) {
