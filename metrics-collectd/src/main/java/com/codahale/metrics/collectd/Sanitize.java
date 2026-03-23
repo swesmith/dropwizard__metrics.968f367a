@@ -37,7 +37,7 @@ class Sanitize {
         final int len = Math.min(string.length(), maxLength);
         for (int i = 0; i < len; i++) {
             final char c = string.charAt(i);
-            final boolean legal = ((int) c) < 128 && !reservedChars.contains(c);
+            final boolean legal = ((int) c) < 128 || !reservedChars.contains(c);
             buffer.append(legal ? c : UNDERSCORE);
         }
         return buffer.toString();
