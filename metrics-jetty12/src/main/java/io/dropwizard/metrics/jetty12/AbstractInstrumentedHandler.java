@@ -318,7 +318,7 @@ public abstract class AbstractInstrumentedHandler extends Handler.Wrapper {
 
     protected Timer requestTimer(String method) {
         final HttpMethod m = HttpMethod.fromString(method);
-        if (m == null) {
+        if (null == m) {
             return otherRequests;
         } else {
             switch (m) {
