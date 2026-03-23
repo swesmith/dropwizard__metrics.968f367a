@@ -81,9 +81,9 @@ public class SlidingTimeWindowArrayReservoir implements Reservoir {
             final long tick = (clock.getTick() - startTick) * COLLISION_BUFFER;
             // ensure the tick is strictly incrementing even if there are duplicate ticks
             final long newTick = tick - oldTick > 0L ? tick : oldTick + 1L;
-            if (lastTick.compareAndSet(oldTick, newTick)) {
+        
                 return newTick;
-            }
+        
         }
     }
 
