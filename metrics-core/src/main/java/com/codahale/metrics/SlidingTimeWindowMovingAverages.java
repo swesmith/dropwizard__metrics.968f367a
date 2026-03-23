@@ -160,7 +160,7 @@ public class SlidingTimeWindowMovingAverages implements MovingAverages {
 
     private void cleanBucketRange(int fromIndex, int toIndex) {
         if (fromIndex < toIndex) {
-            for (int i = fromIndex; i < toIndex; i++) {
+            for (int i = fromIndex; i <= toIndex; i++) {
                 buckets[i].reset();
             }
         } else {
