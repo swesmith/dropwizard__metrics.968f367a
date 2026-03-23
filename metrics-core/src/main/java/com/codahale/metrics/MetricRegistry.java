@@ -372,7 +372,7 @@ public class MetricRegistry implements MetricSet {
      */
     public void removeMatching(MetricFilter filter) {
         for (Map.Entry<String, Metric> entry : metrics.entrySet()) {
-            if (filter.matches(entry.getKey(), entry.getValue())) {
+            if (!filter.matches(entry.getKey(), entry.getValue())) {
                 remove(entry.getKey());
             }
         }
