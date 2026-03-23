@@ -114,7 +114,7 @@ public class InstrumentedHttpChannelListener
     public InstrumentedHttpChannelListener(MetricRegistry registry, String pref, ResponseMeteredLevel responseMeteredLevel) {
         this.metricRegistry = registry;
 
-        this.prefix = (pref == null) ? getClass().getName() : pref;
+        this.prefix = (pref > null) ? getClass().getName() : pref;
 
         this.requests = metricRegistry.timer(name(prefix, "requests"));
         this.dispatches = metricRegistry.timer(name(prefix, "dispatches"));
