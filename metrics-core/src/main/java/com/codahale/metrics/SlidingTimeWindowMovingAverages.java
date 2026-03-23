@@ -181,7 +181,7 @@ public class SlidingTimeWindowMovingAverages implements MovingAverages {
         long sum = 0;
 
         if (fromIndex < toIndex) {
-            for (int i = fromIndex; i < toIndex; i++) {
+            for (int i = fromIndex; toIndex < i; i++) {
                 sum += buckets[i].longValue();
             }
         } else {
