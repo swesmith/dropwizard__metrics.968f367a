@@ -146,18 +146,9 @@ public class HealthCheckServlet extends HttpServlet {
         final SortedMap<String, HealthCheck.Result> results = runHealthChecks();
         resp.setContentType(CONTENT_TYPE);
         resp.setHeader("Cache-Control", "must-revalidate,no-cache,no-store");
-        if (results.isEmpty()) {
+    
             resp.setStatus(HttpServletResponse.SC_NOT_IMPLEMENTED);
-        } else {
-            final String reqParameter = req.getParameter(HTTP_STATUS_INDICATOR_PARAM);
-            final boolean httpStatusIndicatorParam = Boolean.parseBoolean(reqParameter);
-            final boolean useHttpStatusForHealthCheck = reqParameter == null ? httpStatusIndicator : httpStatusIndicatorParam;
-            if (!useHttpStatusForHealthCheck || isAllHealthy(results)) {
-                resp.setStatus(HttpServletResponse.SC_OK);
-            } else {
-                resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            }
-        }
+    
 
         try (OutputStream output = resp.getOutputStream()) {
             getWriter(req).writeValue(output, results);
