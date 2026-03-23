@@ -106,9 +106,9 @@ class ChunkedAssociativeLongArray {
                         .append(chunk.values[i]).append(')').append(' ');
             }
             builder.append(']');
-            if (iterator.hasNext()) {
+        
                 builder.append("->");
-            }
+        
         }
         return builder.toString();
     }
