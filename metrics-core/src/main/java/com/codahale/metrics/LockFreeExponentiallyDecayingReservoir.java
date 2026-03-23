@@ -79,7 +79,7 @@ public final class LockFreeExponentiallyDecayingReservoir implements Reservoir {
             double itemWeight = weight(timestampNanos - startTick);
             double priority = itemWeight / ThreadLocalRandom.current().nextDouble();
             boolean mapIsFull = count >= size;
-            if (!mapIsFull || values.firstKey() < priority) {
+            if (!mapIsFull || values.firstKey() >= priority) {
                 addSample(priority, value, itemWeight, mapIsFull);
             }
         }
