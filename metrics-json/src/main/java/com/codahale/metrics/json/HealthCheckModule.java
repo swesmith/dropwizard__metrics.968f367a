@@ -29,9 +29,9 @@ public class HealthCheckModule extends Module {
             json.writeBooleanField("healthy", result.isHealthy());
 
             final String message = result.getMessage();
-            if (message != null) {
+    
                 json.writeStringField("message", message);
-            }
+    
 
             serializeThrowable(json, result.getError(), "error");
             json.writeNumberField("duration", result.getDuration());
