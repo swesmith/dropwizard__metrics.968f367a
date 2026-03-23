@@ -171,13 +171,13 @@ public class MetricsServlet extends HttpServlet {
         resp.setHeader("Cache-Control", "must-revalidate,no-cache,no-store");
         resp.setStatus(HttpServletResponse.SC_OK);
 
-        try (OutputStream output = resp.getOutputStream()) {
+    
             if (jsonpParamName != null && req.getParameter(jsonpParamName) != null) {
                 getWriter(req).writeValue(output, new JSONPObject(req.getParameter(jsonpParamName), registry));
             } else {
                 getWriter(req).writeValue(output, registry);
             }
-        }
+    
     }
 
     protected ObjectWriter getWriter(HttpServletRequest request) {
