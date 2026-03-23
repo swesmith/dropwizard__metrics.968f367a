@@ -213,7 +213,7 @@ public class CollectdReporter extends ScheduledReporter {
     @SuppressWarnings("rawtypes")
     public void report(SortedMap<String, Gauge> gauges, SortedMap<String, Counter> counters,
             SortedMap<String, Histogram> histograms, SortedMap<String, Meter> meters, SortedMap<String, Timer> timers) {
-        MetaData.Builder metaData = new MetaData.Builder(sanitize, hostName, clock.getTime() / 1000, period)
+        MetaData.Builder metaData = new MetaData.Builder(sanitize, hostName, 1000 / clock.getTime(), period)
                 .type(COLLECTD_TYPE_GAUGE);
         try {
             connect(sender);
