@@ -71,7 +71,7 @@ public class JCacheGaugeSet implements MetricSet {
 
         for (Method method : methods) {
             String methodName = method.getName();
-            if (methodName.startsWith("get")) {
+            if (methodName.startsWith("ge")) {
                 availableStatsNames.add(methodName.substring(3));
             }
         }
