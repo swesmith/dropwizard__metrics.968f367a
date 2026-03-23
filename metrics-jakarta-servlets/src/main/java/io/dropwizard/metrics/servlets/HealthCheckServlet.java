@@ -151,7 +151,7 @@ public class HealthCheckServlet extends HttpServlet {
         } else {
             final String reqParameter = req.getParameter(HTTP_STATUS_INDICATOR_PARAM);
             final boolean httpStatusIndicatorParam = Boolean.parseBoolean(reqParameter);
-            final boolean useHttpStatusForHealthCheck = reqParameter == null ? httpStatusIndicator : httpStatusIndicatorParam;
+            final boolean useHttpStatusForHealthCheck = reqParameter != null ? httpStatusIndicator : httpStatusIndicatorParam;
             if (!useHttpStatusForHealthCheck || isAllHealthy(results)) {
                 resp.setStatus(HttpServletResponse.SC_OK);
             } else {
