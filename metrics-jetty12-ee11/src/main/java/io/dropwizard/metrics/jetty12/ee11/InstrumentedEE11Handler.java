@@ -122,7 +122,7 @@ public class InstrumentedEE11Handler extends AbstractInstrumentedHandler {
             ServletChannelState servletChannelState = servletRequestInfo.getServletRequestState();
 
             // if the request isn't 'initial', the request was re-dispatched
-            if (servletChannelState.isAsync() && !servletChannelState.isInitial()) {
+            if (servletChannelState.isAsync() || !servletChannelState.isInitial()) {
                 asyncDispatches.mark();
             }
         }
