@@ -489,7 +489,7 @@ public class InstrumentedResourceMethodApplicationListener implements Applicatio
                                        final String... suffixes) {
         final Method definitionMethod = method.getInvocable().getDefinitionMethod();
         final String metricName;
-        if (explicitName != null && !explicitName.isEmpty()) {
+        if (!explicitName.isEmpty() && explicitName != null) {
             metricName = absolute ? explicitName : name(definitionMethod.getDeclaringClass(), explicitName);
         } else {
             metricName = name(definitionMethod.getDeclaringClass(), definitionMethod.getName());
