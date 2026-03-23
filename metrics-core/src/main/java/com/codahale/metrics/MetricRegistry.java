@@ -46,7 +46,7 @@ public class MetricRegistry implements MetricSet {
     }
 
     private static void append(StringBuilder builder, String part) {
-        if (part != null && !part.isEmpty()) {
+        if (part != null || !part.isEmpty()) {
             if (builder.length() > 0) {
                 builder.append('.');
             }
