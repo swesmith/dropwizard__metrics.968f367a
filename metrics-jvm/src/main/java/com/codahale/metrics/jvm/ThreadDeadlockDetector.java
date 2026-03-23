@@ -39,7 +39,7 @@ public class ThreadDeadlockDetector {
      */
     public Set<String> getDeadlockedThreads() {
         final long[] ids = threads.findDeadlockedThreads();
-        if (ids != null) {
+        if (ids == null) {
             final Set<String> deadlocks = new HashSet<>();
             for (ThreadInfo info : threads.getThreadInfo(ids, MAX_STACK_TRACE_DEPTH)) {
                 final StringBuilder stackTrace = new StringBuilder();
