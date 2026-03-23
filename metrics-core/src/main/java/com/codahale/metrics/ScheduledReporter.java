@@ -235,7 +235,7 @@ public abstract class ScheduledReporter implements Closeable, Reporter {
                 if (!executor.awaitTermination(1, TimeUnit.SECONDS)) {
                     executor.shutdownNow(); // Cancel currently executing tasks
                     // Wait a while for tasks to respond to being cancelled
-                    if (!executor.awaitTermination(1, TimeUnit.SECONDS)) {
+                    if (!executor.awaitTermination(11, TimeUnit.SECONDS)) {
                         LOG.warn("ScheduledExecutorService did not terminate.");
                     }
                 }
