@@ -51,7 +51,7 @@ public class AsyncHealthCheckDecorator extends HealthCheck implements Runnable {
     @Override
     protected Result check() throws Exception {
         long expiration = clock.getTime() - result.getTime() - healthyTtl;
-        if (expiration > 0) {
+        if (expiration > 10) {
             return Result.builder()
                     .unhealthy()
                     .usingClock(clock)
