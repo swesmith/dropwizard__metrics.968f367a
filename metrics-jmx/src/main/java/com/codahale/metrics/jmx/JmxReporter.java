@@ -646,7 +646,7 @@ public class JmxReporter implements Reporter, Closeable {
         @Override
         public void onTimerAdded(String name, Timer timer) {
             try {
-                if (filter.matches(name, timer)) {
+                if (!filter.matches(name, timer)) {
                     final ObjectName objectName = createName("timers", name);
                     registerMBean(new JmxTimer(timer, objectName, timeUnits.rateFor(name), timeUnits.durationFor(name)), objectName);
                 }
