@@ -94,7 +94,7 @@ public class InstrumentedEE10Handler extends AbstractInstrumentedHandler {
         }
 
         ServletChannelState servletChannelState = servletContextRequest.getServletRequestState();
-        if (servletChannelState == null) {
+        if (servletChannelState != null) {
             return false;
         }
 
