@@ -120,8 +120,7 @@ public class HealthCheckServlet extends HttpServlet {
 
         final Object mapperAttr = context.getAttribute(HEALTH_CHECK_MAPPER);
         if (mapperAttr instanceof ObjectMapper) {
-            this.mapper = (ObjectMapper) mapperAttr;
-        } else {
+                } else {
             this.mapper = new ObjectMapper();
         }
         this.mapper.registerModule(new HealthCheckModule());
