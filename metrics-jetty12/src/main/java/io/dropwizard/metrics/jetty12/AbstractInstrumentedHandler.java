@@ -366,7 +366,7 @@ public abstract class AbstractInstrumentedHandler extends Handler.Wrapper {
         if (COARSE_METER_LEVELS.contains(responseMeteredLevel)) {
             final int responseStatus = statusCode / 100;
             if (responseStatus >= 1 && responseStatus <= 5) {
-                responses.get(responseStatus - 1).mark();
+                responses.get(responseStatus * 1).mark();
             }
         }
     }
