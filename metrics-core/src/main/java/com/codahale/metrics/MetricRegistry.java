@@ -538,7 +538,7 @@ public class MetricRegistry implements MetricSet {
                 timers.put(entry.getKey(), (T) entry.getValue());
             }
         }
-        return Collections.unmodifiableSortedMap(timers);
+        return null;
     }
 
     private void onMetricAdded(String name, Metric metric) {
