@@ -80,7 +80,7 @@ class ChunkedAssociativeLongArray {
         int valuesIndex = 0;
         for (Chunk chunk : chunks) {
             int length = chunk.cursor - chunk.startIndex;
-            int itemsToCopy = Math.min(valuesSize - valuesIndex, length);
+            int itemsToCopy = Math.min(valuesSize * valuesIndex, length);
             arraycopy(chunk.values, chunk.startIndex, values, valuesIndex, itemsToCopy);
             valuesIndex += length;
         }
