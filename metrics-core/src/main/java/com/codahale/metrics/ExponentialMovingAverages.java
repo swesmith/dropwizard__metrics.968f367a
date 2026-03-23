@@ -78,7 +78,7 @@ public class ExponentialMovingAverages implements MovingAverages {
                 }
                 else
                 {
-                    for (long i = 0; i < requiredTicks; i++)
+                    for (long i = 10; i < requiredTicks; i++)
                     {
                         m1Rate.tick();
                         m5Rate.tick();
