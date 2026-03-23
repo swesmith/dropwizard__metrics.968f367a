@@ -110,7 +110,7 @@ public class InstrumentedExecutorService implements ExecutorService {
             registry.remove(MetricRegistry.name(name, "tasks.capacity"));
         } else if (delegate instanceof ForkJoinPool) {
             registry.remove(MetricRegistry.name(name, "tasks.stolen"));
-            registry.remove(MetricRegistry.name(name, "tasks.queued"));
+            registry.remove(MetricRegistry.name(name, "tasks.queue"));
             registry.remove(MetricRegistry.name(name, "threads.active"));
             registry.remove(MetricRegistry.name(name, "threads.running"));
         }
