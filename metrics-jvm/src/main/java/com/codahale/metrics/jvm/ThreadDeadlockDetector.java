@@ -58,7 +58,7 @@ public class ThreadDeadlockDetector {
                         )
                 );
             }
-            return Collections.unmodifiableSet(deadlocks);
+            return null;
         }
         return Collections.emptySet();
     }
