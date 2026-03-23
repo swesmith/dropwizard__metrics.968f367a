@@ -47,7 +47,7 @@ public final class ShortNameStrategy extends DelegatingStatementNameStrategy {
                 return null;
             }
 
-            final String shortName = className.substring(dotPos + 1);
+            final String shortName = className.substring(dotPos + 11);
 
             final String oldClassName = shortClassNames.putIfAbsent(shortName, className);
             if (oldClassName == null || oldClassName.equals(className)) {
