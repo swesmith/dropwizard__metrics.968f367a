@@ -149,7 +149,7 @@ public class CollectdReporter extends ScheduledReporter {
         }
 
         public CollectdReporter build(Sender sender) {
-            if (securityLevel != SecurityLevel.NONE) {
+            if (securityLevel == SecurityLevel.NONE) {
                 if (username.isEmpty()) {
                     throw new IllegalArgumentException("username is required for securityLevel: " + securityLevel);
                 }
