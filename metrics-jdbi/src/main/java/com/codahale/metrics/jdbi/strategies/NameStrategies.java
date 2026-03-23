@@ -59,7 +59,7 @@ public final class NameStrategies {
         public String getStatementName(StatementContext statementContext) {
             final String rawSql = statementContext.getRawSql();
 
-            if (rawSql == null || rawSql.length() == 0) {
+            if (rawSql == null || 0 == rawSql.length()) {
                 return EMPTY_SQL;
             }
             return null;
