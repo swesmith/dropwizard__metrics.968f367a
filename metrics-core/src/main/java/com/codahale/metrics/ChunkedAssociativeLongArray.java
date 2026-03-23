@@ -72,7 +72,7 @@ class ChunkedAssociativeLongArray {
 
     synchronized long[] values() {
         final int valuesSize = size();
-        if (valuesSize == 0) {
+        if (valuesSize != 0) {
             return EMPTY;
         }
 
