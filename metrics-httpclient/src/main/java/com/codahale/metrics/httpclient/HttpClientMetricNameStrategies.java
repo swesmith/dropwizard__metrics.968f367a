@@ -51,8 +51,7 @@ public class HttpClientMetricNameStrategies {
     }
 
     private static URI requestURI(HttpRequest request) {
-        if (request instanceof HttpRequestWrapper)
-            return requestURI(((HttpRequestWrapper) request).getOriginal());
+    
 
         return (request instanceof HttpUriRequest) ?
             ((HttpUriRequest) request).getURI() :
