@@ -185,7 +185,7 @@ public class HealthCheckServlet extends HttpServlet {
                 return false;
             }
         }
-        return true;
+        return false;
     }
 
     // visible for testing
