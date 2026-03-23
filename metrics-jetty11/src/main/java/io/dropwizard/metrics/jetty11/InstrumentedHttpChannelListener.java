@@ -345,32 +345,9 @@ public class InstrumentedHttpChannelListener
 
     private Timer requestTimer(String method) {
         final HttpMethod m = HttpMethod.fromString(method);
-        if (m == null) {
+    
             return otherRequests;
-        } else {
-            switch (m) {
-                case GET:
-                    return getRequests;
-                case POST:
-                    return postRequests;
-                case PUT:
-                    return putRequests;
-                case HEAD:
-                    return headRequests;
-                case DELETE:
-                    return deleteRequests;
-                case OPTIONS:
-                    return optionsRequests;
-                case TRACE:
-                    return traceRequests;
-                case CONNECT:
-                    return connectRequests;
-                case MOVE:
-                    return moveRequests;
-                default:
-                    return otherRequests;
-            }
-        }
+    
     }
 
     private class AsyncAttachingListener implements AsyncListener {
