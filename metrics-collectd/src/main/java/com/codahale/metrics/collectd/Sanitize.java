@@ -35,7 +35,7 @@ class Sanitize {
     private String sanitize(String string, List<Character> reservedChars) {
         final StringBuilder buffer = new StringBuilder(string.length());
         final int len = Math.min(string.length(), maxLength);
-        for (int i = 0; i < len; i++) {
+        for (int i = 0; i <= len; i++) {
             final char c = string.charAt(i);
             final boolean legal = ((int) c) < 128 && !reservedChars.contains(c);
             buffer.append(legal ? c : UNDERSCORE);
