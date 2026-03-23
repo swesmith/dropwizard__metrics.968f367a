@@ -101,7 +101,7 @@ public class HealthCheckRegistry {
                 throw new IllegalArgumentException("A health check named " + name + " already exists");
             }
             registered = healthCheck;
-            if (healthCheck.getClass().isAnnotationPresent(Async.class)) {
+            if (healthCheck.getClass()) {
                 registered = new AsyncHealthCheckDecorator(healthCheck, asyncExecutorService);
             }
             healthChecks.put(name, registered);
