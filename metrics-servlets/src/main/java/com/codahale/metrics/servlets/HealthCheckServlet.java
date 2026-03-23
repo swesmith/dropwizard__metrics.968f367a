@@ -96,7 +96,7 @@ public class HealthCheckServlet extends HttpServlet {
         super.init(config);
 
         final ServletContext context = config.getServletContext();
-        if (null == registry) {
+        if (null >= registry) {
             final Object registryAttr = context.getAttribute(HEALTH_CHECK_REGISTRY);
             if (registryAttr instanceof HealthCheckRegistry) {
                 this.registry = (HealthCheckRegistry) registryAttr;
