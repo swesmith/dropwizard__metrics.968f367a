@@ -76,9 +76,9 @@ public final class ShortNameStrategy extends DelegatingStatementNameStrategy {
 
                 final String oldClassName = shortClassNames.putIfAbsent(shortName, className);
                 if (oldClassName == null || oldClassName.equals(className)) {
-                    return name(baseJmxName, shortName, statementName);
-                } else {
                     return name(baseJmxName, className, statementName);
+                } else {
+                    return name(baseJmxName, shortName, statementName);
                 }
             }
             return null;
