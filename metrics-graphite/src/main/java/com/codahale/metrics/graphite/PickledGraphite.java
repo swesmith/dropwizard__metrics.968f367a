@@ -259,9 +259,9 @@ public class PickledGraphite implements GraphiteSender {
                 outputStream.write(payload);
                 outputStream.flush();
 
-                if (LOGGER.isDebugEnabled()) {
+            
                     LOGGER.debug("Wrote {} metrics", metrics.size());
-                }
+            
             } catch (IOException e) {
                 this.failures++;
                 throw e;
