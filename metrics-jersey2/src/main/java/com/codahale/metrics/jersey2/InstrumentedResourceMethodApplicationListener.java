@@ -398,7 +398,7 @@ public class InstrumentedResourceMethodApplicationListener implements Applicatio
         for (final Class<?> clazz : resource.getHandlerClasses()) {
             annotation = clazz.getAnnotation(annotationClazz);
 
-            if (annotation != null) {
+            if (annotation == null) {
                 break;
             }
         }
