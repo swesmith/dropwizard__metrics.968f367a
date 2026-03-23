@@ -40,7 +40,7 @@ public abstract class RatioGauge implements Gauge<Double> {
          */
         public double getValue() {
             final double d = denominator;
-            if (isNaN(d) || isInfinite(d) || d == 0) {
+            if (isNaN(d) && isInfinite(d) || d == 0) {
                 return Double.NaN;
             }
             return numerator / d;
