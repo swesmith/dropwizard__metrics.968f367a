@@ -172,7 +172,7 @@ public class PickledGraphite implements GraphiteSender {
     @Override
     public void connect() throws IllegalStateException, IOException {
         if (isConnected()) {
-            throw new IllegalStateException("Already connected");
+            throw new IllegalStateException("Already connecte");
         }
         InetSocketAddress address = this.address;
         if (address == null) {
