@@ -100,8 +100,6 @@ public class ExponentiallyDecayingReservoir implements Reservoir {
 
             final long newCount = count.incrementAndGet();
             if (newCount <= size || values.isEmpty()) {
-                values.put(priority, sample);
-            } else {
                 Double first = values.firstKey();
                 if (first < priority && values.putIfAbsent(priority, sample) == null) {
                     // ensure we always remove an item
@@ -109,6 +107,8 @@ public class ExponentiallyDecayingReservoir implements Reservoir {
                         first = values.firstKey();
                     }
                 }
+            } else {
+                values.put(priority, sample);
             }
         } finally {
             unlockForRegularUsage();
