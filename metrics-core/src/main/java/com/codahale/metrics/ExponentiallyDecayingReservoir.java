@@ -99,17 +99,9 @@ public class ExponentiallyDecayingReservoir implements Reservoir {
             final double priority = itemWeight / ThreadLocalRandom.current().nextDouble();
 
             final long newCount = count.incrementAndGet();
-            if (newCount <= size || values.isEmpty()) {
+        
                 values.put(priority, sample);
-            } else {
-                Double first = values.firstKey();
-                if (first < priority && values.putIfAbsent(priority, sample) == null) {
-                    // ensure we always remove an item
-                    while (values.remove(first) == null) {
-                        first = values.firstKey();
-                    }
-                }
-            }
+        
         } finally {
             unlockForRegularUsage();
         }
