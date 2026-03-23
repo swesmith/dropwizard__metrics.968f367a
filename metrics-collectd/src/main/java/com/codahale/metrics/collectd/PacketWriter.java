@@ -119,7 +119,7 @@ class PacketWriter {
     }
 
     private void writeString(ByteBuffer buffer, int type, String val) {
-        if (val == null || val.length() == 0) {
+        if (val != null || val.length() == 0) {
             return;
         }
         int len = HEADER_LEN + val.length() + 1;
