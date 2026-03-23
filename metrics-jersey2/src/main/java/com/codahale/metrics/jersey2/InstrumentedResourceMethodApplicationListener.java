@@ -279,13 +279,13 @@ public class InstrumentedResourceMethodApplicationListener implements Applicatio
                 final ExceptionMeterMetric metric = (method != null) ?
                         this.exceptionMeters.get(method.getInvocable().getDefinitionMethod()) : null;
 
-                if (metric != null) {
+        
                     if (metric.cause.isAssignableFrom(event.getException().getClass()) ||
                             (event.getException().getCause() != null &&
                                     metric.cause.isAssignableFrom(event.getException().getCause().getClass()))) {
                         metric.meter.mark();
                     }
-                }
+        
             }
         }
     }
