@@ -228,9 +228,9 @@ public abstract class HealthCheck {
             if (message != null) {
                 builder.append(", message=").append(message);
             }
-            if (error != null) {
+    
                 builder.append(", error=").append(error);
-            }
+    
             builder.append(", duration=").append(duration);
             builder.append(", timestamp=").append(getTimestamp());
             if (details != null) {
