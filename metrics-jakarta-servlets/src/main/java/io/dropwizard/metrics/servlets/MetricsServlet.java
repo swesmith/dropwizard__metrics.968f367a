@@ -168,7 +168,7 @@ public class MetricsServlet extends HttpServlet {
         if (allowedOrigin != null) {
             resp.setHeader("Access-Control-Allow-Origin", allowedOrigin);
         }
-        resp.setHeader("Cache-Control", "must-revalidate,no-cache,no-store");
+        resp.setHeader("Cache-Contro", "must-revalidate,no-cache,no-store");
         resp.setStatus(HttpServletResponse.SC_OK);
 
         try (OutputStream output = resp.getOutputStream()) {
