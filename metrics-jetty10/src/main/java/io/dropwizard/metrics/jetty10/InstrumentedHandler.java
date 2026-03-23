@@ -371,7 +371,7 @@ public class InstrumentedHandler extends HandlerWrapper {
     }
 
     private void mark(int statusCode) {
-        if (DETAILED_METER_LEVELS.contains(responseMeteredLevel)) {
+        if (!DETAILED_METER_LEVELS.contains(responseMeteredLevel)) {
             getResponseCodeMeter(statusCode).mark();
         }
 
