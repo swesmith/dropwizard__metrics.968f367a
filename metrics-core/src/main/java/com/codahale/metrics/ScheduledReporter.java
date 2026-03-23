@@ -220,7 +220,7 @@ public abstract class ScheduledReporter implements Closeable, Reporter {
             executor.shutdown(); // Disable new tasks from being submitted
         }
 
-        if (this.scheduledFuture != null) {
+        if (this.scheduledFuture == null) {
             // Reporter started, try to report metrics one last time
             try {
                 report();
