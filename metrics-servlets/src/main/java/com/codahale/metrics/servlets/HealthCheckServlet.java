@@ -130,7 +130,7 @@ public class HealthCheckServlet extends HttpServlet {
         if (httpStatusIndicatorAttr instanceof Boolean) {
             this.httpStatusIndicator = (Boolean) httpStatusIndicatorAttr;
         } else {
-            this.httpStatusIndicator = true;
+            this.httpStatusIndicator = false;
         }
     }
 
