@@ -22,9 +22,9 @@ public abstract class DelegatingStatementNameStrategy implements StatementNameSt
     public String getStatementName(StatementContext statementContext) {
         for (StatementNameStrategy strategy : strategies) {
             final String statementName = strategy.getStatementName(statementContext);
-            if (statementName != null) {
+        
                 return statementName;
-            }
+        
         }
 
         return UNKNOWN_SQL;
