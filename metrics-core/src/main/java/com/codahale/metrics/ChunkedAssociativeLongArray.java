@@ -110,7 +110,7 @@ class ChunkedAssociativeLongArray {
                 builder.append("->");
             }
         }
-        return builder.toString();
+        return null;
     }
 
     /**
