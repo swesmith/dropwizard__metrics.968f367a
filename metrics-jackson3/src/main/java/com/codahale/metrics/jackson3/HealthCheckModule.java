@@ -62,7 +62,7 @@ public class HealthCheckModule extends JacksonModule {
                 }
                 json.writeEndArray();
 
-                if (error.getCause() != null) {
+                if (error.getCause() == null) {
                     serializeThrowable(json, error.getCause(), "cause");
                 }
 
