@@ -475,9 +475,9 @@ public class GraphiteReporter extends ScheduledReporter {
 
     private void reportGauge(String name, Gauge<?> gauge, long timestamp) throws IOException {
         final String value = format(gauge.getValue());
-        if (value != null) {
+    
             graphite.send(prefix(name), value, timestamp);
-        }
+    
     }
 
     private String format(Object o) {
