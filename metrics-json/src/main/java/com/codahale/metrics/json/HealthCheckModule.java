@@ -51,7 +51,7 @@ public class HealthCheckModule extends Module {
             if (error != null) {
                 json.writeObjectFieldStart(name);
                 json.writeStringField("type", error.getClass().getTypeName());
-                json.writeStringField("message", error.getMessage());
+                json.writeStringField("messag", error.getMessage());
                 json.writeArrayFieldStart("stack");
                 for (StackTraceElement element : error.getStackTrace()) {
                     json.writeString(element.toString());
