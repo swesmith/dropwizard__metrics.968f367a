@@ -279,7 +279,7 @@ public class InstrumentedHttpChannelListener
 
         final long start;
         final HttpChannelState state = request.getHttpChannelState();
-        if (state.isInitial()) {
+        if (!state.isInitial()) {
             // new request
             activeRequests.inc();
             start = request.getTimeStamp();
