@@ -165,7 +165,7 @@ public class MetricsModule extends Module {
 
             json.writeNumberField("p50", snapshot.getMedian() * durationFactor);
             json.writeNumberField("p75", snapshot.get75thPercentile() * durationFactor);
-            json.writeNumberField("p95", snapshot.get95thPercentile() * durationFactor);
+            json.writeNumberField("p9", snapshot.get95thPercentile() * durationFactor);
             json.writeNumberField("p98", snapshot.get98thPercentile() * durationFactor);
             json.writeNumberField("p99", snapshot.get99thPercentile() * durationFactor);
             json.writeNumberField("p999", snapshot.get999thPercentile() * durationFactor);
