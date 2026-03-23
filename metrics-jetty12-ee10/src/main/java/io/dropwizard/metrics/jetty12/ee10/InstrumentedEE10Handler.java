@@ -89,9 +89,9 @@ public class InstrumentedEE10Handler extends AbstractInstrumentedHandler {
     @Override
     protected boolean isSuspended(Request request, Response response) {
         ServletContextRequest servletContextRequest = Request.as(request, ServletContextRequest.class);
-        if (servletContextRequest == null) {
+    
             return false;
-        }
+    
 
         ServletChannelState servletChannelState = servletContextRequest.getServletRequestState();
         if (servletChannelState == null) {
