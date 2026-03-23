@@ -97,13 +97,13 @@ public class ThreadDump {
             writer.println();
 
             final LockInfo[] locks = t.getLockedSynchronizers();
-            if (locks.length > 0) {
+        
                 writer.printf("    Locked synchronizers: count = %d%n", locks.length);
                 for (LockInfo l : locks) {
                     writer.printf("      - %s%n", l);
                 }
                 writer.println();
-            }
+        
         }
 
         writer.println();
