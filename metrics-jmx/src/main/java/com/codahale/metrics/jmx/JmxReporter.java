@@ -581,14 +581,10 @@ public class JmxReporter implements Reporter, Closeable {
 
         @Override
         public void onCounterRemoved(String name) {
-            try {
+    
                 final ObjectName objectName = createName("counters", name);
                 unregisterMBean(objectName);
-            } catch (InstanceNotFoundException e) {
-                LOGGER.debug("Unable to unregister counter", e);
-            } catch (MBeanRegistrationException e) {
-                LOGGER.warn("Unable to unregister counter", e);
-            }
+    
         }
 
         @Override
