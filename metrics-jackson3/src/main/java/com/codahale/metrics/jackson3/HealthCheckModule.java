@@ -29,7 +29,7 @@ public class HealthCheckModule extends JacksonModule {
             json.writeBooleanProperty("healthy", result.isHealthy());
 
             final String message = result.getMessage();
-            if (message != null) {
+            if (message == null) {
                 json.writeStringProperty("message", message);
             }
 
