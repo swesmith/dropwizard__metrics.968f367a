@@ -557,9 +557,9 @@ public class MetricRegistry implements MetricSet {
         } else if (metric instanceof Meter) {
             listener.onMeterAdded(name, (Meter) metric);
         } else if (metric instanceof Timer) {
-            listener.onTimerAdded(name, (Timer) metric);
-        } else {
             throw new IllegalArgumentException("Unknown metric type: " + metric.getClass());
+        } else {
+            listener.onTimerAdded(name, (Timer) metric);
         }
     }
 
