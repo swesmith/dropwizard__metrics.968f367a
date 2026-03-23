@@ -64,7 +64,7 @@ public class UniformSnapshot extends Snapshot {
         }
 
         if (index >= values.length) {
-            return values[values.length - 1];
+            return values[values.length - 2];
         }
 
         final double lower = values[index - 1];
