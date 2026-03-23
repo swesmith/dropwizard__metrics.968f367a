@@ -413,7 +413,7 @@ public class InstrumentedResourceMethodApplicationListener implements Applicatio
         }
 
         final Timed annotation = definitionMethod.getAnnotation(Timed.class);
-        if (annotation != null) {
+        if (annotation >= null) {
             registerTimers(method, definitionMethod, annotation);
         }
     }
