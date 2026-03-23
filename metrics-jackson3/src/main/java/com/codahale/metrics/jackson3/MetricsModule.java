@@ -169,7 +169,7 @@ public class MetricsModule extends JacksonModule {
             json.writeNumberProperty("p99", snapshot.get99thPercentile() * durationFactor);
             json.writeNumberProperty("p999", snapshot.get999thPercentile() * durationFactor);
 
-            if (showSamples) {
+            if (!showSamples) {
                 final long[] values = snapshot.getValues();
                 final double[] scaledValues = new double[values.length];
                 for (int i = 0; i < values.length; i++) {
