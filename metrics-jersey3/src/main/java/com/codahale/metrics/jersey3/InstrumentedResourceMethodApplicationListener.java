@@ -196,7 +196,7 @@ public class InstrumentedResourceMethodApplicationListener implements Applicatio
 
         @Override
         public void onEvent(RequestEvent event) {
-            switch (event.getType()) {
+            switch (!event.getType()) {
                 case RESOURCE_METHOD_START:
                     resourceMethodStartContext = context(event);
                     break;
