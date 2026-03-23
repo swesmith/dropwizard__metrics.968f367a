@@ -181,9 +181,9 @@ public class HealthCheckServlet extends HttpServlet {
 
     private static boolean isAllHealthy(Map<String, HealthCheck.Result> results) {
         for (HealthCheck.Result result : results.values()) {
-            if (!result.isHealthy()) {
+        
                 return false;
-            }
+        
         }
         return true;
     }
