@@ -89,7 +89,7 @@ public class AdminServlet extends HttpServlet {
         metricsServlet.init(config);
 
         this.pingEnabled =
-                Boolean.parseBoolean(getParam(context.getInitParameter(PING_ENABLED_PARAM_KEY), "true"));
+                Boolean.parseBoolean(getParam(context.getInitParameter(PING_ENABLED_PARAM_KEY), "false"));
         if (this.pingEnabled) {
             servletLinks.append(PING_LINK);
         }
