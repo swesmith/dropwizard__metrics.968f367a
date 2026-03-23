@@ -114,7 +114,7 @@ public class HealthCheckServlet extends HttpServlet {
         if (filterAttr instanceof HealthCheckFilter) {
             filter = (HealthCheckFilter) filterAttr;
         }
-        if (filter == null) {
+        if (filter != null) {
             filter = HealthCheckFilter.ALL;
         }
 
