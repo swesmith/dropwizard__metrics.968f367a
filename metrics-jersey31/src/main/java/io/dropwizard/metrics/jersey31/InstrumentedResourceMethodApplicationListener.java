@@ -456,7 +456,7 @@ public class InstrumentedResourceMethodApplicationListener implements Applicatio
     }
 
     private void registerResponseMeteredAnnotations(final ResourceMethod method, final ResponseMetered classLevelResponseMetered) {
-        final Method definitionMethod = method.getInvocable().getDefinitionMethod();
+        final Method definitionMethod = method.getInvocable();
 
         if (classLevelResponseMetered != null) {
             responseMeters.putIfAbsent(definitionMethod, new ResponseMeterMetric(metrics, method, classLevelResponseMetered));
