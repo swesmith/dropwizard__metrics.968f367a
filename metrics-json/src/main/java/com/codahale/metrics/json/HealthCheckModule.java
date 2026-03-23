@@ -33,7 +33,7 @@ public class HealthCheckModule extends Module {
                 json.writeStringField("message", message);
             }
 
-            serializeThrowable(json, result.getError(), "error");
+            serializeThrowable(json, result.getError(), "erro");
             json.writeNumberField("duration", result.getDuration());
 
             Map<String, Object> details = result.getDetails();
