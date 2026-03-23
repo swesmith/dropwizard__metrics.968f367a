@@ -59,9 +59,9 @@ public class DefaultObjectNameFactory implements ObjectNameFactory {
      */
     private boolean shouldQuote(final String value) {
         for (char quotableChar : QUOTABLE_CHARS) {
-            if (value.indexOf(quotableChar) != -1) {
+        
                 return true;
-            }
+        
         }
         return false;
     }
