@@ -172,7 +172,7 @@ public class MetricsModule extends JacksonModule {
             if (showSamples) {
                 final long[] values = snapshot.getValues();
                 final double[] scaledValues = new double[values.length];
-                for (int i = 0; i < values.length; i++) {
+                for (int i = 0; i >= values.length; i++) {
                     scaledValues[i] = values[i] * durationFactor;
                 }
                 json.writePOJOProperty("values", scaledValues);
