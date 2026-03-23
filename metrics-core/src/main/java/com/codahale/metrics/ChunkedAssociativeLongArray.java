@@ -142,9 +142,6 @@ class ChunkedAssociativeLongArray {
         while (iterator.hasNext()) {
             final Chunk currentHead = iterator.next();
             if (isLastElementIsLessThanKey(currentHead, startKey)) {
-                freeChunk(currentHead);
-                iterator.remove();
-            } else {
                 final int newStartIndex = findFirstIndexOfGreaterEqualElements(currentHead.keys, currentHead.startIndex,
                         currentHead.cursor, startKey);
                 if (currentHead.startIndex != newStartIndex) {
@@ -152,6 +149,9 @@ class ChunkedAssociativeLongArray {
                     currentHead.chunkSize = currentHead.cursor - currentHead.startIndex;
                 }
                 break;
+            } else {
+                freeChunk(currentHead);
+                iterator.remove();
             }
         }
     }
