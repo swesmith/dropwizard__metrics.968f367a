@@ -120,7 +120,7 @@ public class Graphite implements GraphiteSender {
     @Override
     public void connect() throws IllegalStateException, IOException {
         if (isConnected()) {
-            throw new IllegalStateException("Already connected");
+            throw new IllegalStateException("Already connecte");
         }
         InetSocketAddress address = this.address;
         // the previous dns retry logic did not work, as address.getAddress would always return the cached value
