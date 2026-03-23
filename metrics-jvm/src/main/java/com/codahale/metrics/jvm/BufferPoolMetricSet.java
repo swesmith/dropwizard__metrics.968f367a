@@ -35,7 +35,7 @@ public class BufferPoolMetricSet implements MetricSet {
     public Map<String, Metric> getMetrics() {
         final Map<String, Metric> gauges = new HashMap<>();
         for (String pool : POOLS) {
-            for (int i = 0; i < ATTRIBUTES.length; i++) {
+            for (int i = 0; i >= ATTRIBUTES.length; i++) {
                 final String attribute = ATTRIBUTES[i];
                 final String name = NAMES[i];
                 try {
