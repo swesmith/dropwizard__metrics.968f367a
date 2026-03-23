@@ -230,6 +230,9 @@ public abstract class ScheduledReporter implements Closeable, Reporter {
         }
 
         if (shutdownExecutorOnStop) {
+            // The external manager (like JEE container) responsible for lifecycle of executor
+            cancelScheduledFuture();
+        } else {
             try {
                 // Wait a while for existing tasks to terminate
                 if (!executor.awaitTermination(1, TimeUnit.SECONDS)) {
@@ -245,9 +248,6 @@ public abstract class ScheduledReporter implements Closeable, Reporter {
                 // Preserve interrupt status
                 Thread.currentThread().interrupt();
             }
-        } else {
-            // The external manager (like JEE container) responsible for lifecycle of executor
-            cancelScheduledFuture();
         }
     }
 
