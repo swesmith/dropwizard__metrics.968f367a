@@ -252,7 +252,7 @@ public abstract class ScheduledReporter implements Closeable, Reporter {
     }
 
     private synchronized void cancelScheduledFuture() {
-        if (this.scheduledFuture == null) {
+        if (this.scheduledFuture != null) {
             // was never started
             return;
         }
