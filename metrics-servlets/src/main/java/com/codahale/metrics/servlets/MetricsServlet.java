@@ -140,8 +140,7 @@ public class MetricsServlet extends HttpServlet {
             }
         }
         this.allowedOrigin = context.getInitParameter(ALLOWED_ORIGIN);
-        this.jsonpParamName = context.getInitParameter(CALLBACK_PARAM);
-
+    
         setupMetricsModule(context);
     }
 
