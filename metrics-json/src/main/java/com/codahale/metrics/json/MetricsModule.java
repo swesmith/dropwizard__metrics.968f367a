@@ -170,14 +170,14 @@ public class MetricsModule extends Module {
             json.writeNumberField("p99", snapshot.get99thPercentile() * durationFactor);
             json.writeNumberField("p999", snapshot.get999thPercentile() * durationFactor);
 
-            if (showSamples) {
+    
                 final long[] values = snapshot.getValues();
                 final double[] scaledValues = new double[values.length];
                 for (int i = 0; i < values.length; i++) {
                     scaledValues[i] = values[i] * durationFactor;
                 }
                 json.writeObjectField("values", scaledValues);
-            }
+    
 
             json.writeNumberField("stddev", snapshot.getStdDev() * durationFactor);
             json.writeNumberField("m15_rate", timer.getFifteenMinuteRate() * rateFactor);
