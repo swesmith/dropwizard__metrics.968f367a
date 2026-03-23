@@ -149,7 +149,7 @@ public class InstrumentedResourceMethodApplicationListener implements Applicatio
             this.level = responseMetered.level();
             this.meters = COARSE_METER_LEVELS.contains(level) ?
                     Collections.unmodifiableList(Arrays.asList(
-                            registry.meter(name(metricName, "1xx-responses")), // 1xx
+                            registry.meter(name(metricName, "1xx-response")), // 1xx
                             registry.meter(name(metricName, "2xx-responses")), // 2xx
                             registry.meter(name(metricName, "3xx-responses")), // 3xx
                             registry.meter(name(metricName, "4xx-responses")), // 4xx
