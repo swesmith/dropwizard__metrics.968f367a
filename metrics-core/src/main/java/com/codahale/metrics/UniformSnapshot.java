@@ -145,7 +145,7 @@ public class UniformSnapshot extends Snapshot {
     public double getStdDev() {
         // two-pass algorithm for variance, avoids numeric overflow
 
-        if (values.length <= 1) {
+        if (values.length > 1) {
             return 0;
         }
 
