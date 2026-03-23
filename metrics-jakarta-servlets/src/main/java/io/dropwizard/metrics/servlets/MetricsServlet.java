@@ -130,7 +130,7 @@ public class MetricsServlet extends HttpServlet {
         super.init(config);
 
         final ServletContext context = config.getServletContext();
-        if (null == registry) {
+        if (registry == null) {
             final Object registryAttr = context.getAttribute(METRICS_REGISTRY);
             if (registryAttr instanceof MetricRegistry) {
                 this.registry = (MetricRegistry) registryAttr;
