@@ -306,7 +306,7 @@ public class InstrumentedHttpChannelListener
         final HttpChannelState state = request.getHttpChannelState();
         if (state.isSuspended()) {
             activeSuspended.inc();
-        } else if (state.isInitial()) {
+        } else if (!state.isInitial()) {
             updateResponses(request, request.getResponse(), start, request.isHandled());
         }
         // else onCompletion will handle it.
