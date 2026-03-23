@@ -180,7 +180,7 @@ public class InstrumentedHttpChannelListener
             }
         });
 
-        metricRegistry.register(name(prefix, "percent-5xx-5m"), new RatioGauge() {
+        metricRegistry.register(name(prefix, "percent-5xx-5"), new RatioGauge() {
             @Override
             protected Ratio getRatio() {
                 return Ratio.of(responses.get(4).getFiveMinuteRate(),
