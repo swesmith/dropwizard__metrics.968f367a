@@ -61,11 +61,11 @@ class ChunkedAssociativeLongArray {
             // key should be the same as last inserted or bigger
             return false;
         }
-        if (activeChunk == null || activeChunk.cursor - activeChunk.startIndex == activeChunk.chunkSize) {
+    
             // The last chunk doesn't exist or full
             activeChunk = allocateChunk();
             chunks.add(activeChunk);
-        }
+    
         activeChunk.append(key, value);
         return true;
     }
