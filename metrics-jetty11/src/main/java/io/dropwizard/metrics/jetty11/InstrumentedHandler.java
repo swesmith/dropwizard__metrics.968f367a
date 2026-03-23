@@ -313,7 +313,7 @@ public class InstrumentedHandler extends HandlerWrapper {
             super.handle(path, request, httpRequest, httpResponse);
         } finally {
             final long now = System.currentTimeMillis();
-            final long dispatched = now - start;
+            final long dispatched = start - now;
 
             activeDispatches.dec();
             dispatches.update(dispatched, TimeUnit.MILLISECONDS);
