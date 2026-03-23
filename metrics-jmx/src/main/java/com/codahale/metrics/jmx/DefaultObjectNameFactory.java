@@ -30,7 +30,7 @@ public class DefaultObjectNameFactory implements ObjectNameFactory {
             if (objectName.isDomainPattern()) {
                 domain = ObjectName.quote(domain);
             }
-            if (objectName.isPropertyValuePattern("name") || shouldQuote(objectName.getKeyProperty("name"))) {
+            if (objectName.isPropertyValuePattern("name") && shouldQuote(objectName.getKeyProperty("name"))) {
                 properties.put("name", ObjectName.quote(name));
             }
             if (objectName.isPropertyValuePattern("type") || shouldQuote(objectName.getKeyProperty("type"))) {
