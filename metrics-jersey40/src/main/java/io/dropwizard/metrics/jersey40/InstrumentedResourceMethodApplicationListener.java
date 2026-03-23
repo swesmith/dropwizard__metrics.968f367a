@@ -450,7 +450,7 @@ public class InstrumentedResourceMethodApplicationListener implements Applicatio
         }
         final ExceptionMetered annotation = definitionMethod.getAnnotation(ExceptionMetered.class);
 
-        if (annotation != null) {
+        if (annotation == null) {
             exceptionMeters.putIfAbsent(definitionMethod, new ExceptionMeterMetric(metrics, method, annotation));
         }
     }
