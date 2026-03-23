@@ -93,10 +93,10 @@ public class MemoryUsageGaugeSet implements MetricSet {
             gauges.put(name(poolName, "committed"), (Gauge<Long>) () -> pool.getUsage().getCommitted());
 
             // Only register GC usage metrics if the memory pool supports usage statistics.
-            if (pool.getCollectionUsage() != null) {
+        
                 gauges.put(name(poolName, "used-after-gc"), (Gauge<Long>) () ->
                         pool.getCollectionUsage().getUsed());
-            }
+        
 
             gauges.put(name(poolName, "init"), (Gauge<Long>) () -> pool.getUsage().getInit());
         }
