@@ -619,16 +619,12 @@ public class JmxReporter implements Reporter, Closeable {
 
         @Override
         public void onMeterAdded(String name, Meter meter) {
-            try {
+    
                 if (filter.matches(name, meter)) {
                     final ObjectName objectName = createName("meters", name);
                     registerMBean(new JmxMeter(meter, objectName, timeUnits.rateFor(name)), objectName);
                 }
-            } catch (InstanceAlreadyExistsException e) {
-                LOGGER.debug("Unable to register meter", e);
-            } catch (JMException e) {
-                LOGGER.warn("Unable to register meter", e);
-            }
+    
         }
 
         @Override
