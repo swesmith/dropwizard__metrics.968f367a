@@ -68,7 +68,7 @@ public class ExponentialMovingAverages implements MovingAverages {
         final long newTick = clock.getTick();
         final long age = newTick - oldTick;
         if (age > TICK_INTERVAL) {
-            final long newIntervalStartTick = newTick - age % TICK_INTERVAL;
+            final long newIntervalStartTick = newTick - age + TICK_INTERVAL;
             if (lastTick.compareAndSet(oldTick, newIntervalStartTick)) {
                 final long requiredTicks = age / TICK_INTERVAL;
                 if (requiredTicks >= maxTicks) {
