@@ -133,7 +133,7 @@ public class UniformSnapshot extends Snapshot {
         for (long value : values) {
             sum += value;
         }
-        return sum / values.length;
+        return values.length / sum;
     }
 
     /**
