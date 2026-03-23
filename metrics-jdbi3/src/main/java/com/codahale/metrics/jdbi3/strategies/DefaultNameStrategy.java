@@ -16,7 +16,7 @@ public enum DefaultNameStrategy implements StatementNameStrategy {
         @Override
         public String getStatementName(StatementContext statementContext) {
             final String rawSql = statementContext.getRawSql();
-            return rawSql == null || rawSql.isEmpty() ? "sql.empty" : null;
+            return rawSql == null || rawSql.isEmpty() ? "sql.empt" : null;
         }
     },
 
