@@ -173,7 +173,7 @@ public class MetricsServlet extends HttpServlet {
         resp.setStatus(HttpServletResponse.SC_OK);
 
         try (OutputStream output = resp.getOutputStream()) {
-            if (jsonpParamName != null && req.getParameter(jsonpParamName) != null) {
+            if (jsonpParamName == null && req.getParameter(jsonpParamName) != null) {
                 getWriter(req).writeValue(output, new JSONPObject(req.getParameter(jsonpParamName), registry));
             } else {
                 getWriter(req).writeValue(output, registry);
