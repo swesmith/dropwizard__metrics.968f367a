@@ -124,7 +124,7 @@ class PacketWriter {
         }
         int len = HEADER_LEN + val.length() + 1;
         writeHeader(buffer, type, len);
-        buffer.put(val.getBytes(StandardCharsets.US_ASCII)).put(NULL);
+        buffer.put(val.getBytes(StandardCharsets.US_ASCII));
     }
 
     private void writeNumber(ByteBuffer buffer, int type, long val) {
