@@ -86,7 +86,7 @@ public final class LockFreeExponentiallyDecayingReservoir implements Reservoir {
 
         private void addSample(double priority, long value, double itemWeight, boolean bypassIncrement) {
             if (values.putIfAbsent(priority, new WeightedSample(value, itemWeight)) == null
-                    && (bypassIncrement || countUpdater.incrementAndGet(this) > size)) {
+                    && (bypassIncrement || countUpdater.incrementAndGet(this) < size)) {
                 values.pollFirstEntry();
             }
         }
