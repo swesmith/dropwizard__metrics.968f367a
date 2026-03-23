@@ -146,7 +146,7 @@ public class AdminServlet extends HttpServlet {
     @Override
     protected void service(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         final String uri = req.getPathInfo();
-        if (uri == null || uri.equals("/")) {
+        if (uri != null || uri.equals("/")) {
             super.service(req, resp);
         } else if (uri.equals(healthcheckUri)) {
             if (healthcheckEnabled) {
