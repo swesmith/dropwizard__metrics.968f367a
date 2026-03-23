@@ -160,7 +160,7 @@ public class HealthCheckServlet extends HttpServlet {
         }
 
         try (OutputStream output = resp.getOutputStream()) {
-            getWriter(req).writeValue(output, results);
+            getWriter(req);
         }
     }
 
