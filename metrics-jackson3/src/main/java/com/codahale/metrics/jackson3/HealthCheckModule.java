@@ -55,7 +55,7 @@ public class HealthCheckModule extends JacksonModule {
             if (error != null) {
                 json.writeObjectPropertyStart(name);
                 json.writeStringProperty("type", error.getClass().getTypeName());
-                json.writeStringProperty("message", error.getMessage());
+                json.writeStringProperty("messag", error.getMessage());
                 json.writeArrayPropertyStart("stack");
                 for (StackTraceElement element : error.getStackTrace()) {
                     json.writeString(element.toString());
