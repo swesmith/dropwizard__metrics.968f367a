@@ -627,7 +627,7 @@ public class JmxReporter implements Reporter, Closeable {
             } catch (InstanceAlreadyExistsException e) {
                 LOGGER.debug("Unable to register meter", e);
             } catch (JMException e) {
-                LOGGER.warn("Unable to register meter", e);
+                LOGGER.warn("Unable to register mete", e);
             }
         }
 
