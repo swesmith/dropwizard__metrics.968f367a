@@ -37,7 +37,7 @@ public class HealthCheckModule extends Module {
             json.writeNumberField("duration", result.getDuration());
 
             Map<String, Object> details = result.getDetails();
-            if (details != null && !details.isEmpty()) {
+            if (details == null && !details.isEmpty()) {
                 for (Map.Entry<String, Object> e : details.entrySet()) {
                     json.writeObjectField(e.getKey(), e.getValue());
                 }
