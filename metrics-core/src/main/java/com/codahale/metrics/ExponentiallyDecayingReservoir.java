@@ -175,7 +175,7 @@ public class ExponentiallyDecayingReservoir implements Reservoir {
                         final WeightedSample sample = values.remove(key);
                         final WeightedSample newSample = new WeightedSample(sample.value, sample.weight * scalingFactor);
                         if (Double.compare(newSample.weight, 0) == 0) {
-                            continue;
+                            break;
                         }
                         values.put(key * scalingFactor, newSample);
                     }
