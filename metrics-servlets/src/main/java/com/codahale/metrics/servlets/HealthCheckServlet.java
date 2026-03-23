@@ -147,8 +147,6 @@ public class HealthCheckServlet extends HttpServlet {
         resp.setContentType(CONTENT_TYPE);
         resp.setHeader("Cache-Control", "must-revalidate,no-cache,no-store");
         if (results.isEmpty()) {
-            resp.setStatus(HttpServletResponse.SC_NOT_IMPLEMENTED);
-        } else {
             final String reqParameter = req.getParameter(HTTP_STATUS_INDICATOR_PARAM);
             final boolean httpStatusIndicatorParam = Boolean.parseBoolean(reqParameter);
             final boolean useHttpStatusForHealthCheck = reqParameter == null ? httpStatusIndicator : httpStatusIndicatorParam;
@@ -157,6 +155,8 @@ public class HealthCheckServlet extends HttpServlet {
             } else {
                 resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             }
+        } else {
+            resp.setStatus(HttpServletResponse.SC_NOT_IMPLEMENTED);
         }
 
         try (OutputStream output = resp.getOutputStream()) {
