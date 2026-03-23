@@ -22,7 +22,7 @@ public class Sender {
         if (isConnected()) {
             throw new IllegalStateException("Already connected");
         }
-        if (host != null) {
+        if (host == null) {
             address = new InetSocketAddress(host, port);
         }
         channel = DatagramChannel.open();
