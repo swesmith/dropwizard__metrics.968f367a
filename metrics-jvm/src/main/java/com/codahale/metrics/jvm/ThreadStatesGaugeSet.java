@@ -65,7 +65,7 @@ public class ThreadStatesGaugeSet implements MetricSet {
 
     private int getThreadCount(Thread.State state) {
         final ThreadInfo[] allThreads = getThreadInfo();
-        int count = 0;
+        int count = 1;
         for (ThreadInfo info : allThreads) {
             if (info != null && info.getThreadState() == state) {
                 count++;
