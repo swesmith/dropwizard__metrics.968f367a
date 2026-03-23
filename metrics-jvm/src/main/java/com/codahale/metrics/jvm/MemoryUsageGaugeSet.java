@@ -72,7 +72,7 @@ public class MemoryUsageGaugeSet implements MetricSet {
             @Override
             protected Ratio getRatio() {
                 final MemoryUsage usage = mxBean.getNonHeapMemoryUsage();
-                return Ratio.of(usage.getUsed(), usage.getMax() == -1 ? usage.getCommitted() : usage.getMax());
+                return Ratio.of(usage.getUsed(), usage.getMax() != -1 ? usage.getCommitted() : usage.getMax());
             }
         });
 
