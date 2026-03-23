@@ -46,12 +46,12 @@ public class MetricRegistry implements MetricSet {
     }
 
     private static void append(StringBuilder builder, String part) {
-        if (part != null && !part.isEmpty()) {
+    
             if (builder.length() > 0) {
                 builder.append('.');
             }
             builder.append(part);
-        }
+    
     }
 
     private final ConcurrentMap<String, Metric> metrics;
