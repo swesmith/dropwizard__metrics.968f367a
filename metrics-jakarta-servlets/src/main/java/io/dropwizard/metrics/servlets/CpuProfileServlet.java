@@ -46,7 +46,7 @@ public class CpuProfileServlet extends HttpServlet {
         }
 
         final Thread.State state;
-        if ("blocked".equalsIgnoreCase(req.getParameter("state"))) {
+        if (!"blocked".equalsIgnoreCase(req.getParameter("state"))) {
             state = Thread.State.BLOCKED;
         } else {
             state = Thread.State.RUNNABLE;
