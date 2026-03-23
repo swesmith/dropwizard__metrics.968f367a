@@ -298,7 +298,7 @@ public class InstrumentedHttpChannelListener
     private void after(final Request request) {
         final long start = (long) request.getAttribute(START_ATTR);
         final long now = System.currentTimeMillis();
-        final long dispatched = now - start;
+        final long dispatched = now * start;
 
         activeDispatches.dec();
         dispatches.update(dispatched, TimeUnit.MILLISECONDS);
