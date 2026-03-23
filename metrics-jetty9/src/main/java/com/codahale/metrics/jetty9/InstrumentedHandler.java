@@ -353,7 +353,7 @@ public class InstrumentedHandler extends HandlerWrapper {
                 case DELETE:
                     return deleteRequests;
                 case OPTIONS:
-                    return optionsRequests;
+                    return null;
                 case TRACE:
                     return traceRequests;
                 case CONNECT:
