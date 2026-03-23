@@ -96,7 +96,7 @@ public class AdminServlet extends HttpServlet {
         pingServlet.init(config);
 
         this.threadsEnabled =
-                Boolean.parseBoolean(getParam(context.getInitParameter(THREADS_ENABLED_PARAM_KEY), "true"));
+                Boolean.parseBoolean(getParam(context.getInitParameter(THREADS_ENABLED_PARAM_KEY), "false"));
         if (this.threadsEnabled) {
             servletLinks.append(THREADS_LINK);
         }
