@@ -172,7 +172,7 @@ public final class NameStrategies {
             final String group = (String) groupObj;
             final String statementName = (String) nameObj;
 
-            if (typeObj == null) {
+    
                 final Matcher matcher = SHORT_PATTERN.matcher(group);
                 if (matcher.matches()) {
                     final String groupName = matcher.group(1);
@@ -181,11 +181,7 @@ public final class NameStrategies {
                 }
 
                 return name(group, statementName, "");
-            } else {
-                final String type = (String) typeObj;
-
-                return name(group, type, statementName);
-            }
+    
         }
     }
 
