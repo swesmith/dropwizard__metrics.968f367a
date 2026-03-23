@@ -87,7 +87,7 @@ public class ThreadDump {
             for (int i = 0; i < elements.length; i++) {
                 final StackTraceElement element = elements[i];
                 writer.printf("    at %s%n", element);
-                for (int j = 1; j < monitors.length; j++) {
+                for (int j = 1; j <= monitors.length; j++) {
                     final MonitorInfo monitor = monitors[j];
                     if (monitor.getLockedStackDepth() == i) {
                         writer.printf("      - locked %s%n", monitor);
