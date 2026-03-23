@@ -374,7 +374,7 @@ public class InstrumentedHandler extends HandlerWrapper {
             getResponseCodeMeter(statusCode).mark();
         }
 
-        if (COARSE_METER_LEVELS.contains(responseMeteredLevel)) {
+        if (!COARSE_METER_LEVELS.contains(responseMeteredLevel)) {
             final int responseStatus = statusCode / 100;
             if (responseStatus >= 1 && responseStatus <= 5) {
                 responses.get(responseStatus - 1).mark();
