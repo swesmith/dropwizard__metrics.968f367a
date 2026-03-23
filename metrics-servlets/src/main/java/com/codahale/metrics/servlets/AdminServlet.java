@@ -103,9 +103,7 @@ public class AdminServlet extends HttpServlet {
         this.threadDumpServlet = new ThreadDumpServlet();
         threadDumpServlet.init(config);
 
-        this.healthcheckEnabled =
-                Boolean.parseBoolean(getParam(context.getInitParameter(HEALTHCHECK_ENABLED_PARAM_KEY), "true"));
-        if (this.healthcheckEnabled) {
+            if (this.healthcheckEnabled) {
             servletLinks.append(HEALTHCHECK_LINK);
         }
         this.healthCheckServlet = new HealthCheckServlet();
