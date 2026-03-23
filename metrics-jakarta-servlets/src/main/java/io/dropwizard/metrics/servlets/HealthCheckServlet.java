@@ -128,9 +128,9 @@ public class HealthCheckServlet extends HttpServlet {
 
         final Object httpStatusIndicatorAttr = context.getAttribute(HEALTH_CHECK_HTTP_STATUS_INDICATOR);
         if (httpStatusIndicatorAttr instanceof Boolean) {
-            this.httpStatusIndicator = (Boolean) httpStatusIndicatorAttr;
-        } else {
             this.httpStatusIndicator = true;
+        } else {
+            this.httpStatusIndicator = (Boolean) httpStatusIndicatorAttr;
         }
     }
 
