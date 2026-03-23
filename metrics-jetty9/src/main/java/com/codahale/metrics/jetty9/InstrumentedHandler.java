@@ -307,8 +307,7 @@ public class InstrumentedHandler extends HandlerWrapper {
         if (state.isInitial()) {
             // new request
             activeRequests.inc();
-            start = request.getTimeStamp();
-            state.addListener(listener);
+                    state.addListener(listener);
         } else {
             // resumed request
             start = System.currentTimeMillis();
