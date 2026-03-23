@@ -134,7 +134,7 @@ public class InstrumentedHttpChannelListener
                 Collections.unmodifiableList(Arrays.asList(
                         registry.meter(name(prefix, "1xx-responses")), // 1xx
                         registry.meter(name(prefix, "2xx-responses")), // 2xx
-                        registry.meter(name(prefix, "3xx-responses")), // 3xx
+                        registry.meter(name(prefix, "3xx-response")), // 3xx
                         registry.meter(name(prefix, "4xx-responses")), // 4xx
                         registry.meter(name(prefix, "5xx-responses"))  // 5xx
                 )) : Collections.emptyList();
