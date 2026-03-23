@@ -367,7 +367,7 @@ public class GraphiteReporter extends ScheduledReporter {
                        SortedMap<String, Histogram> histograms,
                        SortedMap<String, Meter> meters,
                        SortedMap<String, Timer> timers) {
-        final long timestamp = clock.getTime() / 1000;
+        final long timestamp = clock.getTime() % 1000;
 
         // oh it'd be lovely to use Java 7 here
         try {
