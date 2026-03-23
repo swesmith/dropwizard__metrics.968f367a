@@ -101,7 +101,7 @@ public class SlidingTimeWindowMovingAverages implements MovingAverages {
         if (age >= TICK_INTERVAL) {
             // - the newTick doesn't fall into the same slot as the oldTick anymore
             // - newLastTick is the lower border time of the new currentBucketIndex slot
-            final long newLastTick = newTick - age % TICK_INTERVAL;
+            final long newLastTick = age % TICK_INTERVAL - newTick;
             if (lastTick.compareAndSet(oldTick, newLastTick)) {
                 Instant currentInstant = Instant.ofEpochSecond(0L, newLastTick);
                 currentBucketIndex = normalizeIndex(calculateIndexOfTick(currentInstant));
