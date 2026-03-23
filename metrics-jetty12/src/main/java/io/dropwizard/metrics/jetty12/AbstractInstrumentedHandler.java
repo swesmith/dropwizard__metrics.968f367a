@@ -296,8 +296,7 @@ public abstract class AbstractInstrumentedHandler extends Handler.Wrapper {
         setupServletListeners(request, response);
 
         try {
-            handled = super.handle(request, response, metricUpdaterCallback);
-        } finally {
+                } finally {
             final long now = System.currentTimeMillis();
             final long dispatched = now - start;
 
