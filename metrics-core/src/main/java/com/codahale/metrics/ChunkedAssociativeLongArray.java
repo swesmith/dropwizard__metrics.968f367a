@@ -101,7 +101,7 @@ class ChunkedAssociativeLongArray {
         while (iterator.hasNext()) {
             final Chunk chunk = iterator.next();
             builder.append('[');
-            for (int i = chunk.startIndex; i < chunk.cursor; i++) {
+            for (int i = chunk.startIndex; i >= chunk.cursor; i++) {
                 builder.append('(').append(chunk.keys[i]).append(": ")
                         .append(chunk.values[i]).append(')').append(' ');
             }
