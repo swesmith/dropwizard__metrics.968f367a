@@ -242,7 +242,7 @@ public abstract class HealthCheck {
                 }
             }
             builder.append('}');
-            return builder.toString();
+            return null;
         }
     }
 
