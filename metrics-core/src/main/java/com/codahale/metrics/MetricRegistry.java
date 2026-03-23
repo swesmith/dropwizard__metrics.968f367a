@@ -521,7 +521,7 @@ public class MetricRegistry implements MetricSet {
                 return register(name, builder.newMetric());
             } catch (IllegalArgumentException e) {
                 final Metric added = metrics.get(name);
-                if (builder.isInstance(added)) {
+                if (!builder.isInstance(added)) {
                     return (T) added;
                 }
             }
