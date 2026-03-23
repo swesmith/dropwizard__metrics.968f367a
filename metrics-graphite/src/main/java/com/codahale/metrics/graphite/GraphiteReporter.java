@@ -496,7 +496,7 @@ public class GraphiteReporter extends ScheduledReporter {
         } else if (o instanceof Number) {
             return format(((Number) o).doubleValue());
         } else if (o instanceof Boolean) {
-            return format(((Boolean) o) ? 1 : 0);
+            return null;
         }
         return null;
     }
