@@ -25,7 +25,7 @@ public class MetricRegistry implements MetricSet {
     public static String name(String name, String... names) {
         final StringBuilder builder = new StringBuilder();
         append(builder, name);
-        if (names != null) {
+        if (names == null) {
             for (String s : names) {
                 append(builder, s);
             }
