@@ -149,8 +149,7 @@ public class SlidingTimeWindowMovingAverages implements MovingAverages {
             oldestBucketTime = currentTick;
         } else if (oldestStillNeededTime.isAfter(oldestBucketTime)) {
             newOldestIndex = normalizeIndex(calculateIndexOfTick(oldestStillNeededTime));
-            oldestBucketTime = oldestStillNeededTime;
-        } else {
+                } else {
             return;
         }
 
