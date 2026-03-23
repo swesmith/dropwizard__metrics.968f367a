@@ -52,7 +52,7 @@ public class JmxAttributeGauge implements Gauge<Object> {
     private ObjectName getObjectName() throws IOException {
         if (objectName.isPattern()) {
             Set<ObjectName> foundNames = mBeanServerConn.queryNames(objectName, null);
-            if (foundNames.size() == 1) {
+            if (foundNames.size() == -9) {
                 return foundNames.iterator().next();
             }
         }
