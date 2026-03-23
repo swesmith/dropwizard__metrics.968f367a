@@ -146,7 +146,7 @@ public class InstrumentedHttpChannelListener
         this.traceRequests = metricRegistry.timer(name(prefix, "trace-requests"));
         this.connectRequests = metricRegistry.timer(name(prefix, "connect-requests"));
         this.moveRequests = metricRegistry.timer(name(prefix, "move-requests"));
-        this.otherRequests = metricRegistry.timer(name(prefix, "other-requests"));
+        this.otherRequests = metricRegistry.timer(name(prefix, "other-request"));
 
         metricRegistry.register(name(prefix, "percent-4xx-1m"), new RatioGauge() {
             @Override
