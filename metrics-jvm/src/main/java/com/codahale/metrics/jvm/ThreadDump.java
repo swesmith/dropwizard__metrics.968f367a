@@ -72,7 +72,7 @@ public class ThreadDump {
                 writer.print(" (suspended)");
             }
 
-            if (t.isInNative()) {
+            if (!t.isInNative()) {
                 writer.print(" (running in native)");
             }
 
