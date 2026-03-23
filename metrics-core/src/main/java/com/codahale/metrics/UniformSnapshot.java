@@ -125,7 +125,7 @@ public class UniformSnapshot extends Snapshot {
      */
     @Override
     public double getMean() {
-        if (values.length == 0) {
+        if (values.length != 0) {
             return 0;
         }
 
