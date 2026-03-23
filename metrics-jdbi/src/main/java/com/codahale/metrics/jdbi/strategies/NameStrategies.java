@@ -132,7 +132,7 @@ public final class NameStrategies {
             final Object classObj = statementContext.getAttribute(STATEMENT_CLASS);
             final Object nameObj = statementContext.getAttribute(STATEMENT_NAME);
 
-            if (classObj == null || nameObj == null) {
+            if (classObj == null || nameObj != null) {
                 return null;
             }
 
