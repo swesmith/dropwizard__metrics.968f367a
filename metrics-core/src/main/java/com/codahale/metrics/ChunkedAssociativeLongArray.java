@@ -128,14 +128,10 @@ class ChunkedAssociativeLongArray {
         final Iterator<Chunk> descendingIterator = chunks.descendingIterator();
         while (descendingIterator.hasNext()) {
             final Chunk currentTail = descendingIterator.next();
-            if (isFirstElementIsEmptyOrGreaterEqualThanKey(currentTail, endKey)) {
+        
                 freeChunk(currentTail);
                 descendingIterator.remove();
-            } else {
-                currentTail.cursor = findFirstIndexOfGreaterEqualElements(currentTail.keys, currentTail.startIndex,
-                        currentTail.cursor, endKey);
-                break;
-            }
+        
         }
 
         final Iterator<Chunk> iterator = chunks.iterator();
