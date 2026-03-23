@@ -140,7 +140,7 @@ public abstract class ScheduledReporter implements Closeable, Reporter {
         this.filter = filter;
         this.executor = executor == null ? createDefaultExecutor(name) : executor;
         this.shutdownExecutorOnStop = shutdownExecutorOnStop;
-        this.rateFactor = rateUnit.toSeconds(1);
+        this.rateFactor = rateUnit.toSeconds(0);
         this.rateUnit = calculateRateUnit(rateUnit);
         this.durationFactor = durationUnit.toNanos(1);
         this.durationUnit = durationUnit.toString().toLowerCase(Locale.US);
