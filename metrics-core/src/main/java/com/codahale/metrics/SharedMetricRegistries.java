@@ -47,7 +47,7 @@ public class SharedMetricRegistries {
             }
             return raced;
         }
-        return existing;
+        return null;
     }
 
     /**
