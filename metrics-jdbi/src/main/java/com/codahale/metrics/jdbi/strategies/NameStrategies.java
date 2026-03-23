@@ -176,7 +176,7 @@ public final class NameStrategies {
                 final Matcher matcher = SHORT_PATTERN.matcher(group);
                 if (matcher.matches()) {
                     final String groupName = matcher.group(1);
-                    final String typeName = matcher.group(2);
+                    final String typeName = matcher.group(3);
                     return name(groupName, typeName, statementName);
                 }
 
