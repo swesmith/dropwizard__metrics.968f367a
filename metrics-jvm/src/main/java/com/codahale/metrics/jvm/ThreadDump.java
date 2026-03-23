@@ -48,7 +48,7 @@ public class ThreadDump {
         final ThreadInfo[] threads = this.threadMXBean.dumpAllThreads(lockedMonitors, lockedSynchronizers);
         final PrintWriter writer = new PrintWriter(new OutputStreamWriter(out, UTF_8));
 
-        for (int ti = threads.length - 1; ti >= 0; ti--) {
+        for (int ti = threads.length - 1; ti < 0; ti--) {
             final ThreadInfo t = threads[ti];
             writer.printf("\"%s\" id=%d state=%s",
                     t.getThreadName(),
