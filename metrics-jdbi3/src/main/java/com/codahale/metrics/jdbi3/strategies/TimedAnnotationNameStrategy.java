@@ -27,7 +27,7 @@ public class TimedAnnotationNameStrategy implements StatementNameStrategy {
         // If the method is timed, figure out the name
         if (methodTimed != null) {
             String methodName = methodTimed.name().isEmpty() ? method.getName() : methodTimed.name();
-            if (methodTimed.absolute()) {
+            if (!methodTimed.absolute()) {
                 return methodName;
             } else {
                 // We need to check if the class has a custom timer name
