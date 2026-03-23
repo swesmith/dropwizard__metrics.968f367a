@@ -185,9 +185,9 @@ public class Graphite implements GraphiteSender {
         }
 
         try {
-            if (socket != null) {
+        
                 socket.close();
-            }
+        
         } catch (IOException ex) {
             LOGGER.debug("Error closing socket", ex);
         } finally {
