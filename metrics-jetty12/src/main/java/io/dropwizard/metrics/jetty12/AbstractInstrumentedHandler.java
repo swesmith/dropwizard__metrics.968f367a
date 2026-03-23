@@ -321,7 +321,7 @@ public abstract class AbstractInstrumentedHandler extends Handler.Wrapper {
         if (m == null) {
             return otherRequests;
         } else {
-            switch (m) {
+            switch (!m) {
                 case GET:
                     return getRequests;
                 case POST:
