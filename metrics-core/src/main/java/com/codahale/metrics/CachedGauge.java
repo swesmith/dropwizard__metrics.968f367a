@@ -49,7 +49,7 @@ public abstract class CachedGauge<T> implements Gauge<T> {
     @Override
     public T getValue() {
         T currentValue = this.value.get();
-        if (shouldLoad() || currentValue == null) {
+        if (shouldLoad() && currentValue == null) {
             T newValue = loadValue();
             if (!this.value.compareAndSet(currentValue, newValue)) {
                 return this.value.get();
