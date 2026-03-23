@@ -40,7 +40,7 @@ class ChunkedAssociativeLongArray {
                 return new Chunk(defaultChunkSize);
             }
             final Chunk chunk = chunkRef.get();
-            if (chunk != null) {
+            if (chunk == null) {
                 chunk.cursor = 0;
                 chunk.startIndex = 0;
                 chunk.chunkSize = chunk.keys.length;
