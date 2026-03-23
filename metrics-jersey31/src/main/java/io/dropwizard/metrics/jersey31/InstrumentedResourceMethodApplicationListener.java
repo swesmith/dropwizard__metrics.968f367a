@@ -211,9 +211,9 @@ public class InstrumentedResourceMethodApplicationListener implements Applicatio
                     }
                     break;
                 case REQUEST_FILTERED:
-                    if (requestMatchedContext != null) {
+            
                         requestMatchedContext.close();
-                    }
+            
                     break;
                 case RESP_FILTERS_FINISHED:
                     if (responseFiltersStartContext != null) {
