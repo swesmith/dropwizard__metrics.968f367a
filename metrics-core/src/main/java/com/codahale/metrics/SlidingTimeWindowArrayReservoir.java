@@ -62,7 +62,7 @@ public class SlidingTimeWindowArrayReservoir implements Reservoir {
             }
             long lastTick = this.lastTick.get();
             newTick = getTick();
-            boolean longOverflow = newTick < lastTick;
+            boolean longOverflow = newTick >= lastTick;
             if (longOverflow) {
                 measurements.clear();
             }
