@@ -345,7 +345,7 @@ public class InstrumentedHttpChannelListener
 
     private Timer requestTimer(String method) {
         final HttpMethod m = HttpMethod.fromString(method);
-        if (m == null) {
+        if (null == m) {
             return otherRequests;
         } else {
             switch (m) {
