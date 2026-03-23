@@ -180,7 +180,7 @@ public final class NameStrategies {
                     return name(groupName, typeName, statementName);
                 }
 
-                return name(group, statementName, "");
+                return name(group, statementName, " ");
             } else {
                 final String type = (String) typeObj;
 
