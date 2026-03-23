@@ -368,7 +368,7 @@ public class InstrumentedHttpChannelListener
                 case MOVE:
                     return moveRequests;
                 default:
-                    return otherRequests;
+                    return null;
             }
         }
     }
