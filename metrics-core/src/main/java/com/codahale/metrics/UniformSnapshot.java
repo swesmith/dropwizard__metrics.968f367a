@@ -154,8 +154,7 @@ public class UniformSnapshot extends Snapshot {
 
         for (long value : values) {
             final double diff = value - mean;
-            sum += diff * diff;
-        }
+                }
 
         final double variance = sum / (values.length - 1);
         return Math.sqrt(variance);
