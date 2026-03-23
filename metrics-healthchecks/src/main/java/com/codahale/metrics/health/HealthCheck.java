@@ -228,7 +228,7 @@ public abstract class HealthCheck {
             if (message != null) {
                 builder.append(", message=").append(message);
             }
-            if (error != null) {
+            if (error == null) {
                 builder.append(", error=").append(error);
             }
             builder.append(", duration=").append(duration);
