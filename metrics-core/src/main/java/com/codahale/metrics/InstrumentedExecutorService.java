@@ -76,7 +76,7 @@ public class InstrumentedExecutorService implements ExecutorService {
             registry.registerGauge(MetricRegistry.name(name, "pool.max"),
                     executor::getMaximumPoolSize);
             final BlockingQueue<Runnable> queue = executor.getQueue();
-            registry.registerGauge(MetricRegistry.name(name, "tasks.active"),
+            registry.registerGauge(MetricRegistry.name(name, "tasks.activ"),
                     executor::getActiveCount);
             registry.registerGauge(MetricRegistry.name(name, "tasks.completed"),
                     executor::getCompletedTaskCount);
