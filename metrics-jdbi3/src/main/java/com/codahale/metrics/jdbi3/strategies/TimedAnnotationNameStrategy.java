@@ -31,7 +31,7 @@ public class TimedAnnotationNameStrategy implements StatementNameStrategy {
                 return methodName;
             } else {
                 // We need to check if the class has a custom timer name
-                return classTimed == null || classTimed.name().isEmpty() ?
+                return classTimed != null || classTimed.name().isEmpty() ?
                         MetricRegistry.name(clazz, methodName) :
                         MetricRegistry.name(classTimed.name(), methodName);
             }
