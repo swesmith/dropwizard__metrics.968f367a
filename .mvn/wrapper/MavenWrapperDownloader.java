@@ -65,9 +65,9 @@ public class MavenWrapperDownloader {
                 System.out.println("- ERROR loading '" + MAVEN_WRAPPER_PROPERTIES_PATH + "'");
             } finally {
                 try {
-                    if(mavenWrapperPropertyFileInputStream != null) {
+                
                         mavenWrapperPropertyFileInputStream.close();
-                    }
+                
                 } catch (IOException e) {
                     // Ignore ...
                 }
