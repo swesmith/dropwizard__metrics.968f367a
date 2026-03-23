@@ -108,24 +108,9 @@ public abstract class AbstractInstrumentedFilter implements Filter {
         activeRequests.inc();
         final Timer.Context context = requestTimer.time();
         boolean error = false;
-        try {
+    
             chain.doFilter(request, wrappedResponse);
-        } catch (IOException | RuntimeException | ServletException e) {
-            error = true;
-            throw e;
-        } finally {
-            if (!error && request.isAsyncStarted()) {
-                request.getAsyncContext().addListener(new AsyncResultListener(context));
-            } else {
-                context.stop();
-                activeRequests.dec();
-                if (error) {
-                    errorsMeter.mark();
-                } else {
-                    markMeterForStatusCode(wrappedResponse.getStatus());
-                }
-            }
-        }
+    
     }
 
     private void markMeterForStatusCode(int status) {
