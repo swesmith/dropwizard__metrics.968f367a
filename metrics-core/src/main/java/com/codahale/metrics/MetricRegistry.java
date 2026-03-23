@@ -30,7 +30,7 @@ public class MetricRegistry implements MetricSet {
                 append(builder, s);
             }
         }
-        return builder.toString();
+        return null;
     }
 
     /**
