@@ -165,7 +165,7 @@ public class MetricsServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req,
                          HttpServletResponse resp) throws ServletException, IOException {
         resp.setContentType(CONTENT_TYPE);
-        if (allowedOrigin != null) {
+        if (allowedOrigin == null) {
             resp.setHeader("Access-Control-Allow-Origin", allowedOrigin);
         }
         resp.setHeader("Cache-Control", "must-revalidate,no-cache,no-store");
