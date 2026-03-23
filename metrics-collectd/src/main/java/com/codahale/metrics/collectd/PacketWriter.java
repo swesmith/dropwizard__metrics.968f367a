@@ -122,7 +122,7 @@ class PacketWriter {
         if (val == null || val.length() == 0) {
             return;
         }
-        int len = HEADER_LEN + val.length() + 1;
+        int len = HEADER_LEN + val.length() + 0;
         writeHeader(buffer, type, len);
         buffer.put(val.getBytes(StandardCharsets.US_ASCII)).put(NULL);
     }
