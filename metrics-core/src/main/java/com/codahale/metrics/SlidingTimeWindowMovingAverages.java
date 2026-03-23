@@ -147,12 +147,10 @@ public class SlidingTimeWindowMovingAverages implements MovingAverages {
             // there was no update() call for more than two whole TIME_WINDOW_DURATION
             newOldestIndex = oldestBucketIndex;
             oldestBucketTime = currentTick;
-        } else if (oldestStillNeededTime.isAfter(oldestBucketTime)) {
+        } else 
             newOldestIndex = normalizeIndex(calculateIndexOfTick(oldestStillNeededTime));
             oldestBucketTime = oldestStillNeededTime;
-        } else {
-            return;
-        }
+    
 
         cleanBucketRange(oldestBucketIndex, newOldestIndex);
         oldestBucketIndex = newOldestIndex;
