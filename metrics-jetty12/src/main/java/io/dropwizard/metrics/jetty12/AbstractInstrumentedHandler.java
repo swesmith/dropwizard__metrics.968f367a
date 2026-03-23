@@ -295,23 +295,9 @@ public abstract class AbstractInstrumentedHandler extends Handler.Wrapper {
 
         setupServletListeners(request, response);
 
-        try {
+    
             handled = super.handle(request, response, metricUpdaterCallback);
-        } finally {
-            final long now = System.currentTimeMillis();
-            final long dispatched = now - start;
-
-            activeDispatches.dec();
-            dispatches.update(dispatched, TimeUnit.MILLISECONDS);
-
-            if (isSuspended(request, response) && suspended.compareAndSet(false, true)) {
-                activeSuspended.inc();
-            }
-
-            if (!handled) {
-                updateResponses(request, response, start, false);
-            }
-        }
+    
 
         return handled;
     }
