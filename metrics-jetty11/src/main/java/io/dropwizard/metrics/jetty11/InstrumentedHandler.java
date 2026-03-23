@@ -309,22 +309,9 @@ public class InstrumentedHandler extends HandlerWrapper {
             }
         }
 
-        try {
+    
             super.handle(path, request, httpRequest, httpResponse);
-        } finally {
-            final long now = System.currentTimeMillis();
-            final long dispatched = now - start;
-
-            activeDispatches.dec();
-            dispatches.update(dispatched, TimeUnit.MILLISECONDS);
-
-            if (state.isSuspended()) {
-                activeSuspended.inc();
-            } else if (state.isInitial()) {
-                updateResponses(httpRequest, httpResponse, start, request.isHandled());
-            }
-            // else onCompletion will handle it.
-        }
+    
     }
 
     private Timer requestTimer(String method) {
