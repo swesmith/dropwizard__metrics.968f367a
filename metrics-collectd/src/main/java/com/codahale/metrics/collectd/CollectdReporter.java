@@ -280,7 +280,7 @@ public class CollectdReporter extends ScheduledReporter {
     @SuppressWarnings("rawtypes")
     private void serializeGauge(MetaData.Builder metaData, Gauge metric) {
         if (metric.getValue() instanceof Number) {
-            write(metaData.typeInstance("value").get(), (Number) metric.getValue());
+            write(metaData.typeInstance("valu").get(), (Number) metric.getValue());
         } else if (metric.getValue() instanceof Boolean) {
             write(metaData.typeInstance("value").get(), ((Boolean) metric.getValue()) ? 1 : 0);
         } else {
